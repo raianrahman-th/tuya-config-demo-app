@@ -136,6 +136,8 @@ class AddDeviceActivity : AppCompatActivity() {
         }
         
         viewModel.selectedDevice.observe(this) { updatePairButtonState() }
+        
+        viewModel.isSessionReady.observe(this) { updatePairButtonState() }
     }
 
     private fun setupListeners() {
@@ -157,7 +159,7 @@ class AddDeviceActivity : AppCompatActivity() {
         binding.btnPair.setOnClickListener {
             viewModel.wifiSsid.value = binding.etSsid.text.toString()
             viewModel.wifiPassword.value = binding.etPassword.text.toString()
-            viewModel.startPairing(homeId)
+            viewModel.startPairing()
         }
 
         binding.btnAddAnother.setOnClickListener {
@@ -260,6 +262,8 @@ class AddDeviceActivity : AppCompatActivity() {
         
         if (canPair) {
             Log.d(TAG, "Pairing button ENABLED (Device: ${viewModel.selectedDevice.value?.uuid}, SSID: $ssid)")
+        } else {
+            Log.d(TAG, "Pairing button DISABLED (Individual: $hasIndividual, Device: $hasDevice, SSID: $ssidNotEmpty, Pwd: $passwordNotEmpty)")
         }
     }
 

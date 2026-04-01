@@ -1,5 +1,6 @@
 package com.pranon.sca.tuya
 
+import android.util.Log
 import android.os.Build
 import com.thingclips.smart.android.user.api.ILoginCallback
 import com.thingclips.smart.android.user.api.ILogoutCallback
@@ -26,29 +27,28 @@ object TuyaSessionManager {
     }
 
     /**
-     * Login anonymously using Tourist mode with a stable ID.
-     * We use a hash of the device model and manufacturer to keep the user stable across app restarts,
-     * which helps avoid hitting the "test user limit" on the Tuya portal.
+     * Login anonymously using Tourist mode with a specific identifier.
      */
-    fun loginAnonymously(countryCode: String, callback: ILoginCallback) {
-        // Create a stable identifier for this device
-        val stableId = "${Build.MANUFACTURER}_${Build.MODEL}".filter { it.isLetterOrDigit() }
-        val touristName = "sca_${stableId}"
-        
+    fun loginAnonymously(countryCode: String, nickName: String, callback: ILoginCallback) {
+        Log.d("TuyaSessionManager", "Logging in as Tourist: $nickName")
+
         ThingHomeSdk.getUserInstance().touristRegisterAndLogin(
-            "1",
-            touristName,
+            countryCode,
+            nickName,
             object : IRegisterCallback {
                 override fun onSuccess(user: User?) {
+                    Log.i("TuyaSessionManager", "Login success. UID: ${user?.uid}")
                     callback.onSuccess(user)
                 }
 
                 override fun onError(code: String?, error: String?) {
+                    Log.e("TuyaSessionManager", "Login failed: $error")
                     callback.onError(code, error)
                 }
             }
         )
     }
+
 
     /**
      * Login with email and password.
