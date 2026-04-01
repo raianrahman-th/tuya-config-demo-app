@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Smart Caregiver App</string>
+    <string name="btn_configured_devices">View Configured Devices</string>
+    <string name="btn_add_device">Add New Device</string>
+    <string name="title_add_device">Add New Device</string>
+    <string name="title_configured_devices">Configured Devices</string>
+    <string name="label_select_individual">Select Individual</string>
+    <string name="label_wifi_config">Wi-Fi Configuration</string>
+    <string name="hint_ssid">Wi-Fi SSID</string>
+    <string name="hint_password">Wi-Fi Password</string>
+    <string name="label_scan">Scan for Toothbrush</string>
+    <string name="btn_scan">Scan for Devices</string>
+    <string name="btn_pair">Pair Device</string>
+    <string name="btn_revoke">Revoke</string>
+    <string name="btn_add_another">Add Another Device</string>
+    <string name="btn_go_to_list">View Configured Devices</string>
+    <string name="msg_scanning">Scanning for nearby devices…</string>
+    <string name="msg_pairing">Pairing in progress…</string>
+    <string name="msg_success">Device configured successfully!</string>
+    <string name="msg_success_detail">%s has been configured with a device.</string>
+    <string name="msg_no_devices">No devices configured yet.</string>
+    <string name="msg_revoke_confirm">Are you sure you want to revoke the configuration for %s? The device will be removed and may need to be manually reset.</string>
+    <string name="msg_revoke_success">Configuration for %s has been revoked.</string>
+    <string name="msg_permissions_required">Bluetooth permissions are required to scan for devices.</string>
+    <string name="msg_enable_bluetooth">Please enable Bluetooth to scan for devices.</string>
+    <string name="msg_individual_has_device">This individual already has a device assigned. Pairing a new device will replace it.</string>
+    <string name="msg_initializing">Initializing…</string>
+    <string name="msg_init_error">Failed to initialize: %s</string>
+    <string name="spinner_prompt">Choose an individual</string>
+</resources>
